@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Miner 206 Tycoon</title>
+<style>
+body {
+  text-align: center;
+  background: #1e1e1e;
+  color: white;
+  font-family: Arial;
+}
+img {
+  width: 200px;
+  cursor: pointer;
+}
+button {
+  padding: 10px;
+  font-size: 16px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Miner 206 Tycoon</h1>
+<h2>Gold: <span id="gold">0</span></h2>
+
+<img src="https://i.imgur.com/8Qf6XbC.png" onclick="mine()">
+
+<br><br>
+<button onclick="upgrade()">Upgrade Pickaxe (Cost: 10)</button>
+
+<script>
+let gold = 0;
+let power = 1;
+let upgradeCost = 10;
+
+function mine() {
+  gold += power;
+  document.getElementById("gold").innerText = gold;
+}
+
+function upgrade() {
+  if (gold >= upgradeCost) {
+    gold -= upgradeCost;
+    power++;
+    upgradeCost += 10;
+    document.querySelector("button").innerText =
+      "Upgrade Pickaxe (Cost: " + upgradeCost + ")";
+    document.getElementById("gold").innerText = gold;
+  }
+}
+</script>
+
+</body>
+</html>
